@@ -1,0 +1,21 @@
+# --- NUNCA subir copias con credenciales reales ---
+*_LISTO.json
+*.local.json
+USAR_EN_N8N/
+.env
+.env.*
+credenciales/
+secrets/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Node
+node_modules/

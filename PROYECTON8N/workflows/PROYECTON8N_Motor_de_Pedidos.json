@@ -1,0 +1,1167 @@
+{
+  "name": "PROYECTON8N · Motor de Pedidos",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message",
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        2752,
+        640
+      ],
+      "id": "de44f9a2-5061-4e3b-8d74-b43b84877ce4",
+      "name": "Telegram Trigger"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "19db2428-b942-4eb0-88ba-058c7b9a719d",
+              "name": "SHEET_ID",
+              "value": "TU_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "b420d27e-63fd-4e86-8672-59475884580b",
+              "name": "API_URL",
+              "value": "https://api.telegram.org/botTU_TOKEN_DE_TELEGRAM",
+              "type": "string"
+            },
+            {
+              "id": "506d040f-35b9-4267-ae32-e7940a132b9b",
+              "name": "NOMBRE_NEGOCIO",
+              "value": "Cafeteria Institucional",
+              "type": "string"
+            },
+            {
+              "id": "98105777-49b2-4df9-bc7f-e6f1d4982607",
+              "name": "ADMIN_IDS",
+              "value": "TU_TELEGRAM_ID",
+              "type": "string"
+            },
+            {
+              "id": "046c64b6-3c2d-45cd-af02-b1d771483842",
+              "name": "CHAT_COCINA",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "3d21b820-e1ba-445b-be58-bfaa03b51b96",
+              "name": "ZONA_HORARIA",
+              "value": "America/Bogota",
+              "type": "string"
+            },
+            {
+              "id": "1b223873-9a7d-4817-bc78-00db4ebaa04a",
+              "name": "LOCALE",
+              "value": "es-CO",
+              "type": "string"
+            },
+            {
+              "id": "39a119a9-0e6e-455c-bcfd-d1cf99e6e02e",
+              "name": "SIMBOLO_MONEDA",
+              "value": "$",
+              "type": "string"
+            },
+            {
+              "id": "f8adf72a-a90f-45b4-9e82-3dff4b82b92e",
+              "name": "DECIMALES",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "e682998c-b172-446a-8a4b-4f5eec58c023",
+              "name": "IVA_PCT",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "b06cec50-2b1b-4de1-8e27-64915421e39a",
+              "name": "DESCUENTO_PCT",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "9eac0c62-47d3-431f-889a-71f7ecd8d9cf",
+              "name": "DESCUENTO_DESDE",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "2f8d07a9-9be6-4148-ad33-536aebe04268",
+              "name": "PUNTOS_POR_MONEDA",
+              "value": 0.01,
+              "type": "number"
+            },
+            {
+              "id": "9fca9a6e-811f-4592-b8e6-7330cf4d7521",
+              "name": "MINUTOS_PREPARACION",
+              "value": 15,
+              "type": "number"
+            },
+            {
+              "id": "54cbc7c2-ed3a-44f4-b816-1066658cbd4e",
+              "name": "MAX_CANTIDAD",
+              "value": 10,
+              "type": "number"
+            },
+            {
+              "id": "c56e43dc-bd54-4ed5-9f40-74cd9cf372dc",
+              "name": "ALERTA_STOCK_BAJO",
+              "value": 5,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2976,
+        640
+      ],
+      "id": "19f8d567-239f-4977-8cdd-ca5438d342ee",
+      "name": "Config"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "MENU",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3200,
+        640
+      ],
+      "id": "b633257a-95de-41d7-b554-a25cc5abc534",
+      "name": "Leer MENU",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "USUARIOS",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3424,
+        640
+      ],
+      "id": "8cfaf160-c651-4a1d-9026-373f33bdc4ac",
+      "name": "Leer USUARIOS",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "SESSIONS",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3632,
+        640
+      ],
+      "id": "22d1b0c3-2989-48d4-a817-a35aade9d9ed",
+      "name": "Leer SESSIONS",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "PEDIDOS",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3856,
+        640
+      ],
+      "id": "671a7684-2f79-4fc4-a229-7b29f67cbb3a",
+      "name": "Leer PEDIDOS",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "/* ═══════════════════════════════════════════════════════════════════════════════\n   DeliveryBot v2 · MOTOR CONVERSACIONAL\n   Interfaz de botones (inline keyboard) + máquina de estados + carrito\n   + validador de stock + calculador de precios + gestor de estados.\n\n   Entrada : Telegram Trigger · Config · MENU · USUARIOS · SESSIONS · PEDIDOS\n   Salida  : 1 item  { accion, sesion, usuario, pedido, stock_updates, envios[] }\n             donde envios[] es la lista de llamadas a la API de Telegram\n             ({ method, payload }) que ejecuta un único nodo HTTP Request.\n   ═══════════════════════════════════════════════════════════════════════════════ */\n\nconst CFG = $('Config').first().json;\n\nconst TZ           = CFG.ZONA_HORARIA        || 'America/Bogota';\nconst NEGOCIO      = CFG.NOMBRE_NEGOCIO      || 'Cafeteria Institucional';\nconst LOCALE       = CFG.LOCALE              || 'es-CO';\nconst MONEDA       = CFG.SIMBOLO_MONEDA      || '$';\nconst DECIMALES    = Number(CFG.DECIMALES || 0);\nconst IVA_PCT      = Number(CFG.IVA_PCT || 0);\nconst DESC_PCT     = Number(CFG.DESCUENTO_PCT || 0);\nconst DESC_DESDE   = Number(CFG.DESCUENTO_DESDE || 0);\nconst PTS_X_MONEDA = Number(CFG.PUNTOS_POR_MONEDA || 0);\nconst PREP_MIN     = Number(CFG.MINUTOS_PREPARACION || 15);\nconst CHAT_COCINA  = String(CFG.CHAT_COCINA || '').trim();\nconst MAX_QTY      = Number(CFG.MAX_CANTIDAD || 10);\nconst STOCK_BAJO   = Number(CFG.ALERTA_STOCK_BAJO || 5);\nconst ADMINS       = String(CFG.ADMIN_IDS || '').split(',').map(s => s.trim()).filter(Boolean);\n\nconst ESTADOS  = ['RECIBIDO', 'PREPARACION', 'EN_CAMINO', 'ENTREGADO', 'CANCELADO'];\nconst ABIERTOS = ['RECIBIDO', 'PREPARACION', 'EN_CAMINO'];\nconst ETIQUETA = {\n  RECIBIDO: '🟡 Recibido', PREPARACION: '👨‍🍳 En preparación', EN_CAMINO: '🛵 En camino',\n  ENTREGADO: '✅ Entregado', CANCELADO: '❌ Cancelado'\n};\n\n/* ══════════════ utilidades ══════════════ */\n\nconst esc = (s) => String(s == null ? '' : s)\n  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\n\nfunction filas(nodo) {\n  try {\n    return $(nodo).all().map(i => i.json).filter(o =>\n      o && !o.error && Object.keys(o).some(k => k !== 'row_number' && o[k] !== '' && o[k] != null));\n  } catch (e) { return []; }\n}\n\nfunction num(v) {\n  if (typeof v === 'number') return isFinite(v) ? v : 0;\n  let s = String(v == null ? '' : v).replace(/[^\\d.,-]/g, '').trim();\n  if (!s) return 0;\n  const pu = (s.match(/\\./g) || []).length, co = (s.match(/,/g) || []).length;\n  if (pu && co) s = s.lastIndexOf(',') > s.lastIndexOf('.')\n    ? s.replace(/\\./g, '').replace(',', '.') : s.replace(/,/g, '');\n  else if (co) s = (co === 1 && /,\\d{1,2}$/.test(s)) ? s.replace(',', '.') : s.replace(/,/g, '');\n  else if (pu && (pu > 1 || /\\.\\d{3}$/.test(s))) s = s.replace(/\\./g, '');\n  const n = parseFloat(s);\n  return isFinite(n) ? n : 0;\n}\n\nconst money = (v) => MONEDA + Number(v || 0).toLocaleString(LOCALE,\n  { minimumFractionDigits: DECIMALES, maximumFractionDigits: DECIMALES });\n\nconst redondear = (v) => DECIMALES > 0\n  ? Math.round(v * Math.pow(10, DECIMALES)) / Math.pow(10, DECIMALES) : Math.round(v);\n\nfunction norm(t) {\n  return String(t == null ? '' : t).toLowerCase()\n    .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')\n    .replace(/[^a-z0-9\\s\\/_-]/g, '').replace(/\\s+/g, ' ').trim();\n}\n\nfunction ahora() {\n  const p = {};\n  new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit',\n    day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })\n    .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });\n  const HH = p.hour === '24' ? '00' : p.hour;\n  return { fecha: p.year + '-' + p.month + '-' + p.day, compacta: '' + p.year + p.month + p.day,\n           hora: HH + ':' + p.minute + ':' + p.second, hh: HH,\n           iso: p.year + '-' + p.month + '-' + p.day + ' ' + HH + ':' + p.minute + ':' + p.second };\n}\nconst T = ahora();\n\nconst horaMas = (min) => new Intl.DateTimeFormat('es-CO',\n  { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false })\n  .format(new Date(Date.now() + min * 60000));\n\n/* ══════════════ 1. Entrada ══════════════ */\n\nconst upd = $('Telegram Trigger').first().json || {};\nconst msg = upd.message || upd.edited_message || null;\nconst cbq = upd.callback_query || null;\nconst from = (cbq ? cbq.from : (msg && msg.from)) || {};\n\nconst uid = String(from.id || '');\nconst chatId = String((cbq && cbq.message && cbq.message.chat && cbq.message.chat.id)\n  || (msg && msg.chat && msg.chat.id) || uid);\nconst msgId = cbq && cbq.message ? cbq.message.message_id : null;\nconst cbId  = cbq ? cbq.id : null;\n\nconst dataCB  = cbq ? String(cbq.data || '') : '';\nconst textoIn = String((msg && msg.text) || '').trim();\nconst nombreTG = [from.first_name, from.last_name].filter(Boolean).join(' ').trim()\n  || from.username || 'Usuario';\n\nconst comando = (!cbq && textoIn.charAt(0) === '/')\n  ? norm(textoIn.split(/\\s+/)[0]).replace(/@.*$/, '') : '';\nconst argsTxt = textoIn.split(/\\s+/).slice(1);\nconst esAdmin = ADMINS.indexOf(uid) !== -1;\n\n/* callback_data: \"OP|arg1|arg2\" */\nconst cb = dataCB.split('|');\nconst OP = cb[0] || '';\n\n/* ══════════════ 2. Datos ══════════════ */\n\nconst MENU = filas('Leer MENU').map((r, i) => ({\n  id_producto: String(r.id_producto != null ? r.id_producto : (r.id != null ? r.id : 'P' + (i + 1))).trim(),\n  nombre:      String(r.nombre || 'Producto').trim(),\n  descripcion: String(r.descripcion || '').trim(),\n  precio:      num(r.precio),\n  categoria:   String(r.categoria || 'General').trim(),\n  stock:       num(r.stock),\n  activo:      String(r.activo == null ? 'SI' : r.activo).trim().toUpperCase() !== 'NO'\n})).filter(p => p.activo && p.nombre);\n\nconst USUARIOS = filas('Leer USUARIOS');\nconst SESSIONS = filas('Leer SESSIONS');\nconst PEDIDOS  = filas('Leer PEDIDOS');\n\nconst uRow = USUARIOS.find(u => String(u.telegram_id).trim() === uid) || null;\nconst sRow = SESSIONS.find(s => String(s.telegram_id).trim() === uid) || null;\n\nconst usuario = {\n  telegram_id: uid,\n  nombre_completo: String((uRow && uRow.nombre_completo) || '').trim(),\n  departamento: String((uRow && (uRow.departamento || uRow['departamento/oficina'])) || '').trim(),\n  puntos_lealtad: num(uRow && uRow.puntos_lealtad)\n};\n\nlet sesion = { items: [], ctx: {} };\ntry {\n  const raw = sRow && sRow.carrito_temporal;\n  if (raw && String(raw).trim().charAt(0) === '{') {\n    const p = JSON.parse(raw);\n    sesion.items = Array.isArray(p.items) ? p.items : [];\n    sesion.ctx = (p.ctx && typeof p.ctx === 'object') ? p.ctx : {};\n  }\n} catch (e) { sesion = { items: [], ctx: {} }; }\n\nlet pantalla = String((sRow && sRow.pantalla_actual) || 'INICIO').trim().toUpperCase();\n\nconst CATEGORIAS = [];\nMENU.forEach(p => { if (CATEGORIAS.indexOf(p.categoria) === -1) CATEGORIAS.push(p.categoria); });\n\nconst ICONOS = { bebida: '🥤', gaseosa: '🥤', cafe: '☕', jugo: '🧃', rapida: '🍔',\n  comida: '🍽️', corriente: '🍛', almuerzo: '🍛', snack: '🍪', postre: '🍰', desayuno: '🥐' };\nfunction icono(cat) {\n  const n = norm(cat), k = Object.keys(ICONOS);\n  for (let i = 0; i < k.length; i++) if (n.indexOf(k[i]) !== -1) return ICONOS[k[i]];\n  return '🍴';\n}\n\n/* ══════════════ 3. Precios ══════════════ */\n\nfunction calcular(items) {\n  const subtotal = redondear(items.reduce((a, i) => a + num(i.precio) * num(i.cantidad), 0));\n  const descuento = (DESC_PCT > 0 && DESC_DESDE > 0 && subtotal >= DESC_DESDE)\n    ? redondear(subtotal * DESC_PCT / 100) : 0;\n  const base = subtotal - descuento;\n  const iva = IVA_PCT > 0 ? redondear(base * IVA_PCT / 100) : 0;\n  return { subtotal, descuento, iva, total: redondear(base + iva),\n           unidades: items.reduce((a, i) => a + num(i.cantidad), 0) };\n}\n\nfunction detalleCarrito(items) {\n  if (!items.length) return '🛒 Tu carrito está vacío.';\n  const c = calcular(items);\n  const l = ['🛒 <b>TU CARRITO</b>', '━━━━━━━━━━━━━━━━━━━━'];\n  items.forEach((i, k) => {\n    l.push((k + 1) + '. <b>' + esc(i.nombre) + '</b>');\n    l.push('      ' + i.cantidad + ' × ' + money(i.precio) + '  =  ' + money(num(i.precio) * num(i.cantidad)));\n  });\n  l.push('━━━━━━━━━━━━━━━━━━━━');\n  l.push('Subtotal:  ' + money(c.subtotal));\n  if (c.descuento > 0) l.push('Descuento (' + DESC_PCT + '%):  −' + money(c.descuento));\n  if (c.iva > 0) l.push('IVA (' + IVA_PCT + '%):  ' + money(c.iva));\n  l.push('💵 <b>TOTAL:  ' + money(c.total) + '</b>');\n  return l.join('\\n');\n}\n\n/* ══════════════ 4. Teclados ══════════════ */\n\nconst B = (text, data) => ({ text: text, callback_data: data });\nconst KB = (rows) => ({ inline_keyboard: rows.filter(r => r && r.length) });\n\nfunction badgeCarrito() {\n  const c = calcular(sesion.items);\n  return sesion.items.length ? '🛒 Carrito (' + c.unidades + ')' : '🛒 Carrito';\n}\n\nfunction kbInicio() {\n  const f = [[B('🍽️ Ver menú', 'CAT')], [B(badgeCarrito(), 'CART'), B('📦 Mis pedidos', 'HIST')],\n             [B('🔎 Seguir mi pedido', 'TRACK'), B('⭐ Mis puntos', 'PTS')],\n             [B('👤 Mi perfil', 'PERFIL'), B('❓ Ayuda', 'HELP')]];\n  if (esAdmin) f.push([B('🔐 Panel de administración', 'ADM')]);\n  return KB(f);\n}\n\nfunction kbCategorias() {\n  const filas = [];\n  for (let i = 0; i < CATEGORIAS.length; i += 2) {\n    const fila = [];\n    for (let j = i; j < Math.min(i + 2, CATEGORIAS.length); j++) {\n      const c = CATEGORIAS[j];\n      const disp = MENU.filter(p => p.categoria === c && p.stock > 0).length;\n      fila.push(B(icono(c) + ' ' + c + (disp ? '' : ' 🚫'), 'C|' + c));\n    }\n    filas.push(fila);\n  }\n  filas.push([B(badgeCarrito(), 'CART'), B('⬅️ Inicio', 'HOME')]);\n  return KB(filas);\n}\n\nfunction kbProductos(cat) {\n  const ps = MENU.filter(p => p.categoria === cat);\n  const filas = ps.map(p => [B(\n    (p.stock > 0 ? '' : '🚫 ') + p.nombre + ' · ' + money(p.precio),\n    p.stock > 0 ? 'P|' + p.id_producto : 'AGOT|' + p.id_producto)]);\n  filas.push([B('⬅️ Categorías', 'CAT'), B(badgeCarrito(), 'CART')]);\n  return KB(filas);\n}\n\nfunction kbCantidad(pid, max) {\n  const filas = [], tope = Math.min(max, MAX_QTY);\n  let fila = [];\n  for (let q = 1; q <= tope; q++) {\n    fila.push(B(String(q), 'Q|' + pid + '|' + q));\n    if (fila.length === 5) { filas.push(fila); fila = []; }\n  }\n  if (fila.length) filas.push(fila);\n  filas.push([B('⬅️ Volver', 'C|' + (sesion.ctx.categoria || CATEGORIAS[0] || ''))]);\n  return KB(filas);\n}\n\nfunction kbCarrito() {\n  if (!sesion.items.length) return KB([[B('🍽️ Ver menú', 'CAT')], [B('⬅️ Inicio', 'HOME')]]);\n  return KB([\n    [B('✅ Confirmar pedido', 'CONF')],\n    [B('➕ Agregar más', 'CAT'), B('🗑️ Quitar', 'DEL')],\n    [B('❌ Vaciar carrito', 'CLR'), B('⬅️ Inicio', 'HOME')]\n  ]);\n}\n\nfunction kbQuitar() {\n  const filas = sesion.items.map((i, k) =>\n    [B('🗑️ ' + i.cantidad + '× ' + i.nombre, 'X|' + k)]);\n  filas.push([B('⬅️ Volver al carrito', 'CART')]);\n  return KB(filas);\n}\n\nconst kbVolver = () => KB([[B('🍽️ Ver menú', 'CAT'), B('⬅️ Inicio', 'HOME')]]);\n\nfunction kbPedidoAdmin(id, estado) {\n  const f = [];\n  if (estado === 'RECIBIDO')    f.push([B('👨‍🍳 Preparar', 'ST|' + id + '|PREPARACION')]);\n  if (estado === 'PREPARACION') f.push([B('🛵 En camino', 'ST|' + id + '|EN_CAMINO')]);\n  if (estado === 'EN_CAMINO')   f.push([B('✅ Entregado', 'ST|' + id + '|ENTREGADO')]);\n  if (ABIERTOS.indexOf(estado) !== -1) f.push([B('❌ Cancelar pedido', 'ST|' + id + '|CANCELADO')]);\n  return KB(f);\n}\n\nfunction kbAdmin() {\n  return KB([\n    [B('⏳ Pedidos en curso', 'ADM_PEND')],\n    [B('📦 Inventario bajo', 'ADM_STOCK'), B('📊 Ventas de hoy', 'ADM_REP')],\n    [B('⬅️ Inicio', 'HOME')]\n  ]);\n}\n\n/* ══════════════ 5. Salida ══════════════ */\n\nconst salida = {\n  accion: 'RESPONDER',\n  sesion: { telegram_id: uid, pantalla_actual: pantalla, carrito_temporal: '', ultimo_cambio: T.iso },\n  usuario: { telegram_id: uid, nombre_completo: usuario.nombre_completo,\n             departamento: usuario.departamento, puntos_lealtad: usuario.puntos_lealtad },\n  pedido: null,\n  stock_updates: [],\n  envios: [],\n  meta: { pantalla_previa: pantalla, entrada: cbq ? ('cb:' + dataCB) : textoIn, es_admin: esAdmin, ts: T.iso }\n};\n\nconst recorta = (t) => t.length > 4000 ? t.slice(0, 3960) + '\\n\\n<i>…mensaje recortado</i>' : t;\n\n/** Responde en el chat actual: edita el mensaje si vino de un botón, o envía uno nuevo. */\nfunction responder(texto, teclado) {\n  const p = { chat_id: chatId, text: recorta(texto), parse_mode: 'HTML',\n              link_preview_options: { is_disabled: true } };\n  if (teclado) p.reply_markup = teclado;\n  if (cbq && msgId) { p.message_id = msgId; salida.envios.push({ method: 'editMessageText', payload: p }); }\n  else salida.envios.push({ method: 'sendMessage', payload: p });\n}\n\n/** Envía siempre un mensaje nuevo (para confirmaciones y avisos a terceros). */\nfunction enviar(chat, texto, teclado) {\n  if (!chat) return;\n  const p = { chat_id: String(chat), text: recorta(texto), parse_mode: 'HTML',\n              link_preview_options: { is_disabled: true } };\n  if (teclado) p.reply_markup = teclado;\n  salida.envios.push({ method: 'sendMessage', payload: p });\n}\n\n/** Cierra el \"reloj\" del botón pulsado; con alerta si se pasa texto. */\nfunction avisoCB(texto, alerta) {\n  if (!cbId) return;\n  const p = { callback_query_id: cbId };\n  if (texto) { p.text = String(texto).slice(0, 190); if (alerta) p.show_alert = true; }\n  salida.envios.unshift({ method: 'answerCallbackQuery', payload: p });\n}\n\nfunction fin(nuevaPantalla) {\n  if (nuevaPantalla) pantalla = nuevaPantalla;\n  if (cbId && !salida.envios.some(e => e.method === 'answerCallbackQuery')) avisoCB();\n  salida.sesion.pantalla_actual = pantalla;\n  salida.sesion.carrito_temporal = JSON.stringify({ items: sesion.items, ctx: sesion.ctx });\n  salida.sesion.ultimo_cambio = T.iso;\n  if (!salida.usuario.nombre_completo) salida.usuario.nombre_completo = nombreTG;\n  return [{ json: salida }];\n}\n\n/* ══════════════ 6. Pantallas ══════════════ */\n\nfunction pantallaInicio(saludo) {\n  const nom = (salida.usuario.nombre_completo || nombreTG).split(' ')[0];\n  const abiertos = PEDIDOS.filter(p => String(p.id_usuario).trim() === uid\n    && ABIERTOS.indexOf(String(p.estado).trim().toUpperCase()) !== -1);\n  const l = [saludo || ('👋 <b>Hola, ' + esc(nom) + '</b>'), '',\n    '🤖 <b>DeliveryBot</b> · ' + esc(NEGOCIO), '━━━━━━━━━━━━━━━━━━━━', ''];\n  if (abiertos.length) {\n    const p = abiertos[abiertos.length - 1];\n    l.push('🔔 Tienes <b>' + abiertos.length + '</b> pedido(s) en curso.');\n    l.push('   ' + esc(p.id_pedido) + ' · ' + (ETIQUETA[String(p.estado).trim().toUpperCase()] || esc(p.estado)));\n    l.push('');\n  }\n  if (sesion.items.length) {\n    const c = calcular(sesion.items);\n    l.push('🛒 Carrito: <b>' + c.unidades + '</b> producto(s) · ' + money(c.total));\n    l.push('');\n  }\n  l.push('⭐ Puntos: <b>' + salida.usuario.puntos_lealtad + '</b>');\n  if (!salida.usuario.departamento) {\n    l.push('');\n    l.push('<i>Te pediré la oficina de entrega cuando confirmes tu primer pedido.</i>');\n  }\n  l.push('');\n  l.push('<i>Usa los botones o escribe /ayuda.</i>');\n  return l.join('\\n');\n}\n\nfunction pantallaCategorias(aviso) {\n  if (!CATEGORIAS.length) return '⚠️ El menú no tiene productos cargados. Avisa al administrador.';\n  const l = [];\n  if (aviso) { l.push(aviso, ''); }\n  l.push('🍽️ <b>MENÚ · ' + esc(NEGOCIO) + '</b>', '━━━━━━━━━━━━━━━━━━━━', '');\n  CATEGORIAS.forEach(c => {\n    const ps = MENU.filter(p => p.categoria === c);\n    const disp = ps.filter(p => p.stock > 0).length;\n    const precios = ps.map(p => p.precio).filter(Boolean);\n    const desde = precios.length ? Math.min.apply(null, precios) : 0;\n    l.push(icono(c) + ' <b>' + esc(c) + '</b> — ' + disp + ' disponible(s)' +\n      (desde ? ' · desde ' + money(desde) : ''));\n  });\n  l.push('', '👇 Elige una categoría:');\n  return l.join('\\n');\n}\n\nfunction pantallaProductos(cat, aviso) {\n  const ps = MENU.filter(p => p.categoria === cat);\n  const l = [];\n  if (aviso) { l.push(aviso, ''); }\n  l.push(icono(cat) + ' <b>' + esc(String(cat).toUpperCase()) + '</b>', '━━━━━━━━━━━━━━━━━━━━', '');\n  if (!ps.length) l.push('No hay productos en esta categoría.');\n  ps.forEach(p => {\n    const enCarrito = sesion.items.filter(i => i.id === p.id_producto)\n      .reduce((a, i) => a + num(i.cantidad), 0);\n    l.push('<b>' + esc(p.nombre) + '</b> — ' + money(p.precio) +\n      (p.stock <= 0 ? '  🚫 <i>agotado</i>' : (p.stock <= STOCK_BAJO ? '  ⚠️ <i>últimas ' + p.stock + '</i>' : '')));\n    if (p.descripcion) l.push('   <i>' + esc(p.descripcion) + '</i>');\n    if (enCarrito) l.push('   🛒 <i>ya llevas ' + enCarrito + '</i>');\n    l.push('');\n  });\n  l.push('👇 Toca el producto que quieres:');\n  return l.join('\\n');\n}\n\nfunction pantallaCarrito(aviso) {\n  if (!sesion.items.length) {\n    return (aviso ? aviso + '\\n\\n' : '') + '🛒 <b>Tu carrito está vacío</b>\\n\\nToca «Ver menú» para empezar a pedir.';\n  }\n  const l = [];\n  if (aviso) { l.push(aviso, ''); }\n  l.push(detalleCarrito(sesion.items), '');\n  l.push('📍 Entrega en: <b>' + esc(salida.usuario.departamento || 'por definir') + '</b>');\n  l.push('⏱️ Tiempo estimado: <b>' + PREP_MIN + ' min</b>');\n  if (DESC_PCT > 0 && DESC_DESDE > 0) {\n    const c = calcular(sesion.items);\n    if (c.subtotal < DESC_DESDE) {\n      l.push('', '💡 <i>Agrega ' + money(DESC_DESDE - c.subtotal) + ' más y obtienes ' + DESC_PCT + '% de descuento.</i>');\n    }\n  }\n  return l.join('\\n');\n}\n\nfunction textoAyuda() {\n  const l = ['❓ <b>CÓMO USAR DELIVERYBOT</b>', '━━━━━━━━━━━━━━━━━━━━', '',\n    'Puedes navegar con los <b>botones</b> o con estos comandos:', '',\n    '/menu — ver la carta y pedir',\n    '/carrito — revisar tu carrito',\n    '/pedidos — historial de pedidos',\n    '/estado — seguimiento en tiempo real',\n    '/puntos — tus puntos de lealtad',\n    '/perfil — cambiar nombre y oficina de entrega',\n    '/cancelar — reiniciar y vaciar el carrito',\n    '/ayuda — ver este mensaje', '',\n    '<i>No hace falta registrarse: solo te pregunto a dónde llevar el pedido cuando lo confirmas.</i>'];\n  if (esAdmin) {\n    l.push('', '🔐 <b>ADMINISTRACIÓN</b>',\n      '/admin — panel de control',\n      '/pendientes — pedidos en curso',\n      '/stock — inventario bajo',\n      '/reporte — ventas de hoy',\n      '/diag — diagnóstico de la conexión con Google Sheets', '',\n      '<i>También puedes cambiar el estado de un pedido con los botones que llegan al chat de cocina.</i>');\n  }\n  return l.join('\\n');\n}\n\n/* ══════════════ 7. Pedidos ══════════════ */\n\nconst mios = () => PEDIDOS.filter(p => String(p.id_usuario).trim() === uid);\nfunction items(p) {\n  try { const d = JSON.parse(p.detalles_pedido); return Array.isArray(d.items) ? d.items : []; }\n  catch (e) { return []; }\n}\nfunction resumen(p) {\n  const it = items(p);\n  return it.length ? it.map(i => i.cantidad + '× ' + i.nombre).join(', ')\n                   : String(p.detalles_pedido || '').slice(0, 60);\n}\nfunction nuevoId() {\n  const pref = 'PED-' + T.compacta + '-';\n  let max = 0;\n  PEDIDOS.forEach(p => {\n    const s = String(p.id_pedido || '');\n    if (s.indexOf(pref) === 0) {\n      const k = parseInt(s.slice(pref.length), 10);\n      if (isFinite(k) && k > max) max = k;\n    }\n  });\n  return pref + String(max + 1).padStart(3, '0');\n}\nfunction barra(estado) {\n  const i = ESTADOS.indexOf(estado);\n  return ESTADOS.slice(0, 4).map((e, k) => (k <= i ? '🟢' : '⚪')).join('──');\n}\n\n/* ══════════════ 8. Autodiagnóstico ══════════════ */\n\n/** Devuelve el mensaje de error de un nodo de lectura, o '' si leyó bien. */\nfunction errorDe(nodo) {\n  try {\n    const items = $(nodo).all().map(i => i.json);\n    for (let i = 0; i < items.length; i++) {\n      const o = items[i];\n      if (o && o.error) {\n        const e = o.error;\n        return String((e && (e.message || e.description)) || e).slice(0, 160);\n      }\n    }\n    return '';\n  } catch (e) { return 'el nodo no llegó a ejecutarse'; }\n}\n\nconst HOJAS = [\n  { hoja: 'MENU',     nodo: 'Leer MENU',     filas: MENU.length,     critica: true  },\n  { hoja: 'PEDIDOS',  nodo: 'Leer PEDIDOS',  filas: PEDIDOS.length,  critica: false },\n  { hoja: 'USUARIOS', nodo: 'Leer USUARIOS', filas: USUARIOS.length, critica: false },\n  { hoja: 'SESSIONS', nodo: 'Leer SESSIONS', filas: SESSIONS.length, critica: false }\n];\n\nfunction informeSalud() {\n  const l = ['🩺 <b>DIAGNÓSTICO DE DELIVERYBOT</b>', '━━━━━━━━━━━━━━━━━━━━', ''];\n  let fallos = 0;\n  HOJAS.forEach(h => {\n    const err = errorDe(h.nodo);\n    if (err) { fallos++; l.push('❌ <b>' + h.hoja + '</b> — ' + esc(err)); }\n    else if (!h.filas) l.push((h.critica ? '⚠️' : '➖') + ' <b>' + h.hoja + '</b> — sin filas' +\n      (h.critica ? ' <i>(el bot no puede funcionar así)</i>' : ' <i>(normal si es nueva)</i>'));\n    else l.push('✅ <b>' + h.hoja + '</b> — ' + h.filas + ' fila(s)');\n  });\n  l.push('', '━━━━━━━━━━━━━━━━━━━━');\n  l.push('🗂️ Categorías detectadas: <b>' + (CATEGORIAS.length || 0) + '</b>');\n  l.push('🍽️ Productos activos: <b>' + MENU.length + '</b>');\n  l.push('👤 Tu ID: <code>' + esc(uid) + '</code>');\n  l.push('💬 Chat: <code>' + esc(chatId) + '</code>' + (chatId !== uid ? ' <i>(grupo)</i>' : ''));\n  l.push('🔐 Administrador: <b>' + (esAdmin ? 'sí' : 'no') + '</b>');\n  if (!esAdmin) l.push('   <i>Añade ' + esc(uid) + ' a ADMIN_IDS en el nodo Config.</i>');\n  l.push('🍳 Chat de cocina: <code>' + esc(CHAT_COCINA || '(vacío → va al primer admin)') + '</code>');\n  l.push('🕒 Hora del servidor: <b>' + T.iso + '</b> (' + esc(TZ) + ')');\n  if (fallos) {\n    l.push('', '🔧 <b>CÓMO ARREGLARLO</b>');\n    l.push('1. Abre tu Google Sheet.');\n    l.push('2. Crea las pestañas que faltan con el nombre <b>en mayúsculas</b>:');\n    l.push('   <code>MENU</code>  <code>PEDIDOS</code>  <code>USUARIOS</code>  <code>SESSIONS</code>');\n    l.push('3. Cada una necesita su <b>fila de encabezados</b>.');\n    l.push('4. Verifica <code>SHEET_ID</code> en el nodo <b>Config</b> de n8n.');\n    l.push('', 'Lo más rápido: sube <i>DeliveryBot_DB_Migrado.xlsx</i> a Drive y usa ese ID.');\n  }\n  return l.join('\\n');\n}\n\n/* El diagnóstico funciona siempre, incluso sin base de datos. */\n/* ─── 10.1 Diagnóstico bajo demanda ─── */\nif (comando === '/diag' || OP === 'DIAG') {\n  responder(informeSalud(), KB([[B('🔄 Reintentar', 'DIAG')], [B('⬅️ Inicio', 'HOME')]]));\n  return fin();\n}\n\n/* Si no hay menú, el bot no puede operar: lo dice en vez de dar vueltas. */\nif (!MENU.length) {\n  const err = errorDe('Leer MENU');\n  const l = ['🛠️ <b>El bot todavía no está conectado a su base de datos</b>', '', '━━━━━━━━━━━━━━━━━━━━', ''];\n  if (err) {\n    l.push('No pude leer la hoja <b>MENU</b>:');\n    l.push('<code>' + esc(err) + '</code>');\n  } else {\n    l.push('La hoja <b>MENU</b> existe pero no tiene productos activos.');\n  }\n  l.push('', 'Revisa que tu Google Sheet tenga la pestaña <b>MENU</b> (en mayúsculas) con sus');\n  l.push('encabezados: <code>id_producto, nombre, descripcion, precio, categoria, stock, activo</code>');\n  l.push('', esAdmin ? 'Escribe /diag para ver el detalle completo.'\n                     : 'Avisa al administrador de la cafetería 🙏');\n  responder(l.join('\\n'), KB([[B('🔄 Reintentar', 'HOME')]]));\n  return fin('INICIO');\n}\n\n/* ══════════════ 9. Confirmación del pedido (reutilizable) ══════════════ */\n\nfunction confirmarPedido() {\n  /* VALIDADOR DE STOCK · revalidación contra la hoja MENU */\n  const faltan = [];\n  sesion.items.forEach(i => {\n    const p = MENU.find(x => x.id_producto === i.id);\n    if (!p) faltan.push('• <b>' + esc(i.nombre) + '</b>: ya no está en el menú');\n    else if (p.stock < num(i.cantidad)) faltan.push('• <b>' + esc(i.nombre) + '</b>: quedan ' + p.stock + ', pediste ' + i.cantidad);\n  });\n  if (faltan.length) {\n    avisoCB('Stock insuficiente', true);\n    responder(pantallaCarrito('🚫 <b>Stock insuficiente</b>\\n\\n' + faltan.join('\\n') +\n      '\\n\\nAjusta tu carrito para continuar.'), kbCarrito());\n    return fin('CARRITO');\n  }\n\n  const c = calcular(sesion.items);\n  const idPedido = nuevoId();\n  const detalles = {\n    items: sesion.items.map(i => ({\n      id: i.id, nombre: i.nombre, cantidad: num(i.cantidad), precio: num(i.precio),\n      subtotal: redondear(num(i.precio) * num(i.cantidad))\n    })),\n    subtotal: c.subtotal, descuento: c.descuento, iva: c.iva, total: c.total\n  };\n  const puntos = Math.round(c.total * PTS_X_MONEDA);\n  const destino = salida.usuario.departamento || 'Sin especificar';\n\n  salida.accion = 'CREAR_PEDIDO';\n  salida.pedido = {\n    id_pedido: idPedido, id_usuario: uid, detalles_pedido: JSON.stringify(detalles),\n    total_pago: c.total, estado: 'RECIBIDO', fecha: T.fecha, hora: T.hora\n  };\n  salida.stock_updates = sesion.items.map(i => {\n    const p = MENU.find(x => x.id_producto === i.id);\n    return { id_producto: i.id, stock: Math.max(0, num(p && p.stock) - num(i.cantidad)) };\n  });\n  salida.usuario.puntos_lealtad = usuario.puntos_lealtad + puntos;\n\n  avisoCB('🎉 ¡Pedido confirmado!');\n  responder(['🎉 <b>¡PEDIDO CONFIRMADO!</b>', '━━━━━━━━━━━━━━━━━━━━', '',\n    '🧾 Orden: <b>' + esc(idPedido) + '</b>',\n    '📅 ' + T.fecha + ' · 🕒 ' + T.hora.slice(0, 5), '',\n    detalleCarrito(sesion.items), '',\n    '━━━━━━━━━━━━━━━━━━━━',\n    '📍 Entrega en: <b>' + esc(destino) + '</b>',\n    '⏱️ Listo aprox. a las <b>' + horaMas(PREP_MIN) + '</b>', '',\n    barra('RECIBIDO'),\n    '<i>Recibido · Preparación · Camino · Entregado</i>', '',\n    puntos > 0 ? '⭐ Ganaste <b>' + puntos + '</b> puntos (total: ' + salida.usuario.puntos_lealtad + ')' : '',\n    '', '🔔 Te aviso en cada cambio de estado.'\n  ].filter(Boolean).join('\\n'),\n  KB([[B('🔎 Seguir mi pedido', 'TRACK')], [B('🍽️ Pedir algo más', 'CAT'), B('⬅️ Inicio', 'HOME')]]));\n\n  const alertas = salida.stock_updates.filter(s => s.stock <= STOCK_BAJO).map(s => {\n    const p = MENU.find(x => x.id_producto === s.id_producto);\n    return '   ' + (s.stock <= 0 ? '🚫' : '⚠️') + ' ' + esc(p ? p.nombre : s.id_producto) + ': quedan ' + s.stock;\n  });\n  enviar(CHAT_COCINA || (ADMINS.length ? ADMINS[0] : ''),\n    ['🔔 <b>NUEVO PEDIDO ENTRANTE</b>', '━━━━━━━━━━━━━━━━━━━━', '',\n     '🧾 <b>' + esc(idPedido) + '</b>',\n     '👤 ' + esc(salida.usuario.nombre_completo),\n     '🏢 ' + esc(destino),\n     '🕒 ' + T.hora.slice(0, 5) + '  ·  ⏱️ entregar ~' + horaMas(PREP_MIN), '',\n     '🍽️ <b>COMANDA</b>']\n    .concat(detalles.items.map(i => '   ▸ <b>' + i.cantidad + '</b> × ' + esc(i.nombre) + '   ' + money(i.subtotal)))\n    .concat(['', '💵 <b>TOTAL: ' + money(c.total) + '</b>'])\n    .concat(alertas.length ? ['', '📦 <b>Stock tras el pedido</b>'].concat(alertas) : [])\n    .concat(['', '👇 Marca el avance:']).join('\\n'),\n    kbPedidoAdmin(idPedido, 'RECIBIDO'));\n\n  sesion = { items: [], ctx: {} };\n  return fin('INICIO');\n}\n\n/* ══════════════ 10. ROUTER ══════════════ */\n\nconst esGrupo = chatId !== uid;\n\n/* ─── 10.2 En un grupo solo actúan los administradores ─── */\nif (esGrupo && !esAdmin) {\n  avisoCB('Solo el personal autorizado puede usar estos botones', true);\n  return fin();\n}\n\n/* ─── 10.3 Reinicio ─── */\nif (comando === '/cancelar' || OP === 'RESET') {\n  sesion = { items: [], ctx: {} };\n  responder('🔄 <b>Listo, empezamos de cero.</b>\\n\\nTu carrito quedó vacío.', kbInicio());\n  return fin('INICIO');\n}\n\n/* ─── 10.4 Gestor de estados (botones de la comanda) ─── */\nif (esAdmin && OP === 'ST') {\n  const idPed = String(cb[1] || '').trim().toUpperCase();\n  const nuevo = String(cb[2] || '').trim().toUpperCase();\n  const ped = PEDIDOS.find(p => String(p.id_pedido).trim().toUpperCase() === idPed);\n  if (!ped) { avisoCB('Ese pedido ya no existe', true); responder('❌ No encontré el pedido <b>' + esc(idPed) + '</b>.', kbInicio()); return fin(); }\n  if (ESTADOS.indexOf(nuevo) === -1) { avisoCB('Estado inválido', true); return fin(); }\n\n  const cli = USUARIOS.find(x => String(x.telegram_id).trim() === String(ped.id_usuario).trim());\n  const destino = esc((cli && cli.departamento) || 'tu oficina');\n  const MSG = {\n    PREPARACION: '👨‍🍳 <b>¡Manos a la obra!</b>\\n\\nTu pedido <b>' + esc(idPed) + '</b> ya está en preparación.\\n⏱️ Estará listo alrededor de las <b>' + horaMas(PREP_MIN) + '</b>.\\n\\n' + barra('PREPARACION'),\n    EN_CAMINO:   '🛵 <b>¡Tu pedido va en camino!</b>\\n\\n<b>' + esc(idPed) + '</b> salió de cocina rumbo a ' + destino + '.\\nTenlo listo para recibir 😉\\n\\n' + barra('EN_CAMINO'),\n    ENTREGADO:   '✅ <b>¡Pedido entregado!</b>\\n\\n<b>' + esc(idPed) + '</b> · ' + money(num(ped.total_pago)) + '\\n\\n¡Gracias por tu compra! 🙌\\n\\n' + barra('ENTREGADO'),\n    CANCELADO:   '❌ <b>Pedido cancelado</b>\\n\\nTu pedido <b>' + esc(idPed) + '</b> fue cancelado por la administración.\\nSi tienes dudas acércate a la cafetería.'\n  }[nuevo];\n\n  salida.accion = 'CAMBIAR_ESTADO';\n  salida.cambio_estado = { id_pedido: String(ped.id_pedido).trim(), estado: nuevo };\n  avisoCB('✅ ' + ETIQUETA[nuevo].replace(/[^\\w\\sáéíóúñ]/gi, '').trim());\n  responder(['🧾 <b>' + esc(idPed) + '</b>', '━━━━━━━━━━━━━━━━━━━━', '',\n    '👤 ' + esc((cli && cli.nombre_completo) || ped.id_usuario),\n    '🏢 ' + destino,\n    '🍽️ ' + esc(resumen(ped)),\n    '💵 ' + money(num(ped.total_pago)), '',\n    '📊 Estado: <b>' + ETIQUETA[nuevo] + '</b>',\n    '🔔 <i>Cliente notificado a las ' + T.hora.slice(0, 5) + '</i>'].join('\\n'),\n    kbPedidoAdmin(idPed, nuevo));\n  enviar(String(ped.id_usuario).trim(), MSG,\n    KB([[B('🔎 Ver seguimiento', 'TRACK')], [B('🍽️ Pedir de nuevo', 'CAT')]]));\n  return fin();\n}\n\n/* ─── 10.5 Panel de administración ─── */\nif (esAdmin && (comando === '/admin' || OP === 'ADM')) {\n  const hoy = PEDIDOS.filter(p => String(p.fecha).trim() === T.fecha);\n  const abiertos = PEDIDOS.filter(p => ABIERTOS.indexOf(String(p.estado).trim().toUpperCase()) !== -1);\n  const vendido = hoy.filter(p => String(p.estado).trim().toUpperCase() !== 'CANCELADO')\n    .reduce((a, p) => a + num(p.total_pago), 0);\n  responder(['🔐 <b>PANEL DE ADMINISTRACIÓN</b>', '━━━━━━━━━━━━━━━━━━━━', '',\n    '📅 ' + T.fecha + ' · 🕒 ' + T.hora.slice(0, 5), '',\n    '🧾 Pedidos de hoy: <b>' + hoy.length + '</b>',\n    '⏳ Pedidos abiertos: <b>' + abiertos.length + '</b>',\n    '💵 Vendido hoy: <b>' + money(vendido) + '</b>',\n    '🚫 Productos agotados: <b>' + MENU.filter(p => p.stock <= 0).length + '</b>'].join('\\n'), kbAdmin());\n  return fin();\n}\n\nif (esAdmin && (comando === '/pendientes' || OP === 'ADM_PEND')) {\n  const ab = PEDIDOS.filter(p => ABIERTOS.indexOf(String(p.estado).trim().toUpperCase()) !== -1);\n  if (!ab.length) { responder('✅ <b>No hay pedidos pendientes.</b>\\n\\nTodo al día 👌', kbAdmin()); return fin(); }\n  const l = ['⏳ <b>PEDIDOS EN CURSO</b> (' + ab.length + ')', '━━━━━━━━━━━━━━━━━━━━', ''];\n  ab.slice(-10).forEach(p => {\n    const u = USUARIOS.find(x => String(x.telegram_id).trim() === String(p.id_usuario).trim());\n    l.push('<b>' + esc(p.id_pedido) + '</b> · ' + (ETIQUETA[String(p.estado).trim().toUpperCase()] || esc(p.estado)));\n    l.push('👤 ' + esc((u && u.nombre_completo) || p.id_usuario) + '  ·  🏢 ' + esc((u && u.departamento) || '—'));\n    l.push('🍽️ ' + esc(resumen(p)));\n    l.push('💵 ' + money(num(p.total_pago)) + '  ·  🕒 ' + esc(String(p.hora).slice(0, 5)));\n    l.push('');\n  });\n  responder(l.join('\\n'), kbAdmin());\n  const p0 = ab[0];\n  enviar(chatId, '⚡ <b>Pedido más antiguo en curso</b>\\n\\n<b>' + esc(p0.id_pedido) + '</b> · ' +\n    esc(resumen(p0)) + '\\n💵 ' + money(num(p0.total_pago)),\n    kbPedidoAdmin(String(p0.id_pedido).trim(), String(p0.estado).trim().toUpperCase()));\n  return fin();\n}\n\nif (esAdmin && (comando === '/stock' || OP === 'ADM_STOCK')) {\n  const bajos = MENU.filter(p => p.stock <= STOCK_BAJO).sort((a, b) => a.stock - b.stock);\n  const l = ['📦 <b>CONTROL DE INVENTARIO</b>', '━━━━━━━━━━━━━━━━━━━━', ''];\n  if (!bajos.length) l.push('✅ Todos los productos tienen más de ' + STOCK_BAJO + ' unidades.');\n  bajos.forEach(p => l.push((p.stock <= 0 ? '🚫' : '⚠️') + ' <b>' + esc(p.nombre) + '</b> — ' +\n    p.stock + ' u. <i>(' + esc(p.categoria) + ')</i>'));\n  l.push('', '💰 Valor del inventario: <b>' + money(MENU.reduce((a, p) => a + p.precio * p.stock, 0)) + '</b>');\n  l.push('<i>Actualiza el stock en la hoja MENU de Google Sheets.</i>');\n  responder(l.join('\\n'), kbAdmin());\n  return fin();\n}\n\nif (esAdmin && (comando === '/reporte' || OP === 'ADM_REP')) {\n  const hoy = PEDIDOS.filter(p => String(p.fecha).trim() === T.fecha\n    && String(p.estado).trim().toUpperCase() !== 'CANCELADO');\n  const totalv = hoy.reduce((a, p) => a + num(p.total_pago), 0);\n  const conteo = {}, ingreso = {}, horas = {};\n  hoy.forEach(p => {\n    items(p).forEach(i => {\n      conteo[i.nombre] = (conteo[i.nombre] || 0) + num(i.cantidad);\n      ingreso[i.nombre] = (ingreso[i.nombre] || 0) + num(i.subtotal);\n    });\n    const h = String(p.hora || '00').slice(0, 2); horas[h] = (horas[h] || 0) + 1;\n  });\n  const top = Object.keys(conteo).map(k => [k, conteo[k]])\n    .sort((a, b) => (b[1] - a[1]) || ((ingreso[b[0]] || 0) - (ingreso[a[0]] || 0))).slice(0, 5);\n  const pico = Object.keys(horas).map(k => [k, horas[k]]).sort((a, b) => b[1] - a[1])[0];\n  const med = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];\n  const l = ['📊 <b>VENTAS DE HOY</b>', '📅 ' + T.fecha, '━━━━━━━━━━━━━━━━━━━━', '',\n    '🧾 Pedidos: <b>' + hoy.length + '</b>',\n    '💵 Total: <b>' + money(totalv) + '</b>',\n    '🎟️ Ticket promedio: <b>' + money(hoy.length ? totalv / hoy.length : 0) + '</b>',\n    '⏰ Hora pico: <b>' + (pico ? pico[0] + ':00 (' + pico[1] + ')' : '—') + '</b>', '',\n    '🏆 <b>MÁS VENDIDOS</b>'];\n  if (!top.length) l.push('Sin ventas registradas hoy.');\n  top.forEach((t, i) => l.push(med[i] + ' ' + esc(t[0]) + ' — <b>' + t[1] + '</b> u. · ' + money(ingreso[t[0]] || 0)));\n  responder(l.join('\\n'), kbAdmin());\n  return fin();\n}\n\n/* ─── 10.6 Perfil (voluntario, nunca bloquea) ─── */\nif (comando === '/perfil' || OP === 'PERFIL') {\n  responder(['👤 <b>TU PERFIL</b>', '━━━━━━━━━━━━━━━━━━━━', '',\n    '👤 Nombre: <b>' + esc(usuario.nombre_completo || nombreTG) + '</b>',\n    '🏢 Entrega en: <b>' + esc(usuario.departamento || 'sin definir') + '</b>',\n    '⭐ Puntos: <b>' + usuario.puntos_lealtad + '</b>', '',\n    '¿Qué quieres cambiar?'].join('\\n'),\n    KB([[B('✏️ Mi nombre', 'ED_NOM')], [B('🏢 Mi oficina', 'ED_OFI')], [B('⬅️ Inicio', 'HOME')]]));\n  return fin('INICIO');\n}\n\nif (OP === 'ED_NOM') {\n  responder('✏️ Escribe tu <b>nombre completo</b>:\\n\\n<i>Actual: ' +\n    esc(usuario.nombre_completo || nombreTG) + '</i>', KB([[B('⬅️ Cancelar', 'HOME')]]));\n  return fin('EDIT_NOMBRE');\n}\n\nif (OP === 'ED_OFI') {\n  responder('🏢 Escribe tu <b>oficina, dependencia o programa</b>:\\n\\n' +\n    '<i>Ejemplo: Ingeniería de Sistemas · Bloque B · Piso 3</i>',\n    KB([[B('⬅️ Cancelar', 'HOME')]]));\n  return fin('EDIT_OFICINA');\n}\n\nif (pantalla === 'EDIT_NOMBRE' && !cbq && !comando && textoIn.length >= 2) {\n  salida.usuario.nombre_completo = textoIn.trim();\n  responder(pantallaInicio('✅ Nombre actualizado: <b>' + esc(textoIn.trim()) + '</b>'), kbInicio());\n  return fin('INICIO');\n}\n\nif (pantalla === 'EDIT_OFICINA' && !cbq && !comando && textoIn.length >= 2) {\n  salida.usuario.departamento = textoIn.trim();\n  responder(pantallaInicio('✅ Entrega actualizada: <b>' + esc(textoIn.trim()) + '</b>'), kbInicio());\n  return fin('INICIO');\n}\n\n/* ─── 10.7 Oficina pedida solo al confirmar ─── */\nif (pantalla === 'PEDIR_OFICINA' && !cbq && !comando && textoIn.length >= 2) {\n  salida.usuario.departamento = textoIn.trim();\n  return confirmarPedido();\n}\n\nif (OP === 'OMITIR_OFI') {\n  salida.usuario.departamento = usuario.departamento || 'Sin especificar';\n  return confirmarPedido();\n}\n\n/* ─── 10.8 Navegación ─── */\nif (OP === 'HOME' || comando === '/start' || comando === '/inicio') {\n  const primera = !uRow;\n  responder(pantallaInicio(primera\n    ? '👋 <b>¡Bienvenido a ' + esc(NEGOCIO) + '!</b>\\n\\nSoy <b>DeliveryBot</b> 🤖. Pide desde tu puesto y te aviso cuando esté listo.'\n    : null), kbInicio());\n  return fin('INICIO');\n}\n\nif (OP === 'HELP' || comando === '/ayuda') { responder(textoAyuda(), kbVolver()); return fin(); }\n\nif (OP === 'PTS' || comando === '/puntos') {\n  const ms = mios().filter(p => String(p.estado).trim().toUpperCase() !== 'CANCELADO');\n  const gastado = ms.reduce((a, p) => a + num(p.total_pago), 0);\n  responder(['⭐ <b>PROGRAMA DE LEALTAD</b>', '━━━━━━━━━━━━━━━━━━━━', '',\n    '👤 ' + esc(usuario.nombre_completo || nombreTG),\n    '🏢 ' + esc(usuario.departamento || 'sin definir'), '',\n    '⭐ Puntos acumulados: <b>' + usuario.puntos_lealtad + '</b>',\n    '🧾 Pedidos realizados: <b>' + ms.length + '</b>',\n    '💵 Total consumido: <b>' + money(gastado) + '</b>', '',\n    '<i>Ganas ' + Math.round(PTS_X_MONEDA * 1000) + ' punto(s) por cada ' + money(1000) + ' de compra.</i>'].join('\\n'),\n    KB([[B('👤 Editar mi perfil', 'PERFIL')], [B('🍽️ Ver menú', 'CAT'), B('⬅️ Inicio', 'HOME')]]));\n  return fin();\n}\n\nif (OP === 'HIST' || comando === '/pedidos') {\n  const ms = mios().slice(-8).reverse();\n  if (!ms.length) { responder('📦 <b>Todavía no tienes pedidos</b>\\n\\n¡Anímate a hacer el primero!', kbVolver()); return fin(); }\n  const l = ['📦 <b>TU HISTORIAL</b>', '━━━━━━━━━━━━━━━━━━━━', ''];\n  ms.forEach(p => {\n    l.push('<b>' + esc(p.id_pedido) + '</b> · ' + (ETIQUETA[String(p.estado).trim().toUpperCase()] || esc(p.estado)));\n    l.push('🍽️ ' + esc(resumen(p)));\n    l.push('💵 ' + money(num(p.total_pago)) +\n      (String(p.fecha).trim() ? '  ·  📅 ' + esc(p.fecha) + ' ' + esc(String(p.hora).slice(0, 5)) : ''));\n    l.push('');\n  });\n  l.push('━━━━━━━━━━━━━━━━━━━━');\n  l.push('💰 Consumo en estos pedidos: <b>' + money(ms\n    .filter(p => String(p.estado).trim().toUpperCase() !== 'CANCELADO')\n    .reduce((a, p) => a + num(p.total_pago), 0)) + '</b>');\n  responder(l.join('\\n'), kbVolver());\n  return fin();\n}\n\nif (OP === 'TRACK' || comando === '/estado') {\n  const ab = mios().filter(p => ABIERTOS.indexOf(String(p.estado).trim().toUpperCase()) !== -1);\n  if (!ab.length) { responder('📭 <b>No tienes pedidos en curso</b>\\n\\nCuando pidas algo podrás seguirlo aquí en tiempo real.', kbVolver()); return fin(); }\n  const l = ['🔎 <b>SEGUIMIENTO EN TIEMPO REAL</b>', '━━━━━━━━━━━━━━━━━━━━', ''];\n  ab.slice(-5).forEach(p => {\n    const e = String(p.estado).trim().toUpperCase();\n    l.push('🧾 <b>' + esc(p.id_pedido) + '</b>');\n    l.push('🍽️ ' + esc(resumen(p)));\n    l.push('💵 ' + money(num(p.total_pago)), '');\n    l.push(barra(e));\n    l.push('<i>Recibido · Preparación · Camino · Entregado</i>', '');\n    l.push('📍 <b>' + (ETIQUETA[e] || esc(e)) + '</b>');\n    if (e === 'PREPARACION') l.push('⏱️ <i>Listo aprox. a las ' + horaMas(PREP_MIN) + '</i>');\n    l.push('');\n  });\n  l.push('<i>Te avisaré automáticamente en cada cambio.</i>');\n  responder(l.join('\\n'), kbVolver());\n  return fin();\n}\n\nif (OP === 'CAT' || comando === '/menu') {\n  sesion.ctx = {};\n  responder(pantallaCategorias(), kbCategorias());\n  return fin('CATEGORIAS');\n}\n\nif (OP === 'CART' || comando === '/carrito') {\n  responder(pantallaCarrito(), kbCarrito());\n  return fin(sesion.items.length ? 'CARRITO' : 'INICIO');\n}\n\n/* ─── 10.9 Wizard \"Realizar pedido\" ─── */\nif (OP === 'C') {\n  const cat = cb.slice(1).join('|');\n  if (CATEGORIAS.indexOf(cat) === -1) {\n    avisoCB('Esa categoría ya no existe', true);\n    responder(pantallaCategorias('⚠️ Esa categoría ya no está disponible.'), kbCategorias());\n    return fin('CATEGORIAS');\n  }\n  sesion.ctx.categoria = cat;\n  responder(pantallaProductos(cat), kbProductos(cat));\n  return fin('PRODUCTOS');\n}\n\nif (OP === 'AGOT') {\n  const p = MENU.find(x => x.id_producto === cb[1]);\n  avisoCB('😔 ' + ((p && p.nombre) || 'Ese producto') + ' está agotado', true);\n  return fin();\n}\n\nif (OP === 'P') {\n  const prod = MENU.find(x => x.id_producto === cb[1]);\n  if (!prod) { avisoCB('Producto no encontrado', true); responder(pantallaCategorias('⚠️ Ese producto ya no está en el menú.'), kbCategorias()); return fin('CATEGORIAS'); }\n  const ya = sesion.items.filter(i => i.id === prod.id_producto).reduce((a, i) => a + num(i.cantidad), 0);\n  const disp = prod.stock - ya;\n  if (disp <= 0) {\n    avisoCB('Ya tienes todas las unidades disponibles', true);\n    responder(pantallaProductos(prod.categoria, '🚫 Ya llevas todo el stock disponible de <b>' + esc(prod.nombre) + '</b>.'), kbProductos(prod.categoria));\n    return fin('PRODUCTOS');\n  }\n  sesion.ctx.categoria = prod.categoria;\n  sesion.ctx.producto = { id: prod.id_producto, nombre: prod.nombre, precio: prod.precio, stock: prod.stock };\n  responder(['✅ <b>' + esc(prod.nombre) + '</b>',\n    prod.descripcion ? '<i>' + esc(prod.descripcion) + '</i>' : '', '',\n    '💰 Precio unitario: <b>' + money(prod.precio) + '</b>',\n    '📦 Puedes pedir hasta <b>' + Math.min(disp, MAX_QTY) + '</b> unidad(es)',\n    ya ? '🛒 <i>Ya llevas ' + ya + ' en el carrito</i>' : '', '',\n    '━━━━━━━━━━━━━━━━━━━━', '🔢 <b>¿Cuántas quieres?</b>'].filter(Boolean).join('\\n'),\n    kbCantidad(prod.id_producto, disp));\n  return fin('CANTIDAD');\n}\n\nif (OP === 'Q') {\n  const prod = MENU.find(x => x.id_producto === cb[1]);\n  const q = parseInt(cb[2], 10);\n  if (!prod || !isFinite(q) || q < 1) { avisoCB('Cantidad inválida', true); return fin(); }\n  const ya = sesion.items.filter(i => i.id === prod.id_producto).reduce((a, i) => a + num(i.cantidad), 0);\n  const disp = Math.min(prod.stock - ya, MAX_QTY);\n  if (q > disp) {\n    avisoCB('Solo quedan ' + Math.max(0, disp) + ' unidades', true);\n    responder(pantallaProductos(prod.categoria, '🚫 Solo quedan <b>' + Math.max(0, disp) + '</b> unidad(es) de ' + esc(prod.nombre) + '.'), kbProductos(prod.categoria));\n    return fin('PRODUCTOS');\n  }\n  const ex = sesion.items.find(i => i.id === prod.id_producto);\n  if (ex) ex.cantidad = num(ex.cantidad) + q;\n  else sesion.items.push({ id: prod.id_producto, nombre: prod.nombre, precio: prod.precio, cantidad: q });\n  sesion.ctx.producto = null;\n  avisoCB('🛒 ' + q + ' × ' + prod.nombre);\n  responder(pantallaCarrito('🛒 <b>Agregado:</b> ' + q + ' × ' + esc(prod.nombre)), kbCarrito());\n  return fin('CARRITO');\n}\n\nif (OP === 'DEL') {\n  if (!sesion.items.length) { responder(pantallaCarrito(), kbCarrito()); return fin('INICIO'); }\n  responder('🗑️ <b>¿Qué quieres quitar?</b>\\n━━━━━━━━━━━━━━━━━━━━\\n\\n' + detalleCarrito(sesion.items), kbQuitar());\n  return fin('QUITAR');\n}\n\nif (OP === 'X') {\n  const k = parseInt(cb[1], 10);\n  if (!isFinite(k) || k < 0 || k >= sesion.items.length) { avisoCB('Ese producto ya no está', true); responder(pantallaCarrito(), kbCarrito()); return fin('CARRITO'); }\n  const fuera = sesion.items.splice(k, 1)[0];\n  avisoCB('🗑️ ' + fuera.nombre + ' eliminado');\n  responder(pantallaCarrito('🗑️ Quitaste <b>' + esc(fuera.nombre) + '</b>.'), kbCarrito());\n  return fin(sesion.items.length ? 'CARRITO' : 'INICIO');\n}\n\nif (OP === 'CLR') {\n  sesion = { items: [], ctx: {} };\n  avisoCB('Carrito vaciado');\n  responder('🗑️ <b>Carrito vaciado</b>\\n\\nToca «Ver menú» cuando quieras volver a pedir.', kbInicio());\n  return fin('INICIO');\n}\n\n/* ─── 10.10 Confirmar ─── */\nif (OP === 'CONF') {\n  if (!sesion.items.length) { avisoCB('Tu carrito está vacío', true); responder(pantallaCarrito(), kbCarrito()); return fin('INICIO'); }\n  if (!usuario.departamento) {\n    const c = calcular(sesion.items);\n    responder(['📍 <b>¿A dónde te lo llevamos?</b>', '━━━━━━━━━━━━━━━━━━━━', '',\n      'Es lo único que me falta para enviar tu pedido a cocina.', '',\n      '✏️ Escribe tu <b>oficina, dependencia o programa</b>:', '',\n      '<i>Ejemplo: Ingeniería de Sistemas · Bloque B · Piso 3</i>', '',\n      '━━━━━━━━━━━━━━━━━━━━',\n      '🛒 ' + c.unidades + ' producto(s) · <b>' + money(c.total) + '</b>'].join('\\n'),\n      KB([[B('⏭️ Prefiero recogerlo en la cafetería', 'OMITIR_OFI')], [B('⬅️ Volver al carrito', 'CART')]]));\n    return fin('PEDIR_OFICINA');\n  }\n  return confirmarPedido();\n}\n\n/* ─── 10.11 Compatibilidad con entrada numérica ─── */\nif (!cbq && !comando && /^\\d+$/.test(textoIn)) {\n  const n = parseInt(textoIn, 10);\n  if (pantalla === 'CATEGORIAS' && n >= 1 && n <= CATEGORIAS.length) {\n    sesion.ctx.categoria = CATEGORIAS[n - 1];\n    responder(pantallaProductos(sesion.ctx.categoria), kbProductos(sesion.ctx.categoria));\n    return fin('PRODUCTOS');\n  }\n  if (pantalla === 'PRODUCTOS') {\n    const ps = MENU.filter(p => p.categoria === sesion.ctx.categoria);\n    const prod = ps[n - 1];\n    if (prod && prod.stock > 0) {\n      const ya = sesion.items.filter(i => i.id === prod.id_producto).reduce((a, i) => a + num(i.cantidad), 0);\n      sesion.ctx.producto = { id: prod.id_producto, nombre: prod.nombre, precio: prod.precio, stock: prod.stock };\n      responder('✅ <b>' + esc(prod.nombre) + '</b> — ' + money(prod.precio) + '\\n\\n🔢 <b>¿Cuántas quieres?</b>',\n        kbCantidad(prod.id_producto, prod.stock - ya));\n      return fin('CANTIDAD');\n    }\n  }\n  if (pantalla === 'CANTIDAD' && sesion.ctx.producto) {\n    const prod = MENU.find(x => x.id_producto === sesion.ctx.producto.id);\n    const ya = sesion.items.filter(i => i.id === sesion.ctx.producto.id).reduce((a, i) => a + num(i.cantidad), 0);\n    const disp = prod ? Math.min(prod.stock - ya, MAX_QTY) : 0;\n    if (n >= 1 && n <= disp) {\n      const ex = sesion.items.find(i => i.id === prod.id_producto);\n      if (ex) ex.cantidad = num(ex.cantidad) + n;\n      else sesion.items.push({ id: prod.id_producto, nombre: prod.nombre, precio: prod.precio, cantidad: n });\n      sesion.ctx.producto = null;\n      responder(pantallaCarrito('🛒 <b>Agregado:</b> ' + n + ' × ' + esc(prod.nombre)), kbCarrito());\n      return fin('CARRITO');\n    }\n    responder('🚫 Solo puedes pedir hasta <b>' + Math.max(0, disp) + '</b> unidad(es).\\n\\n👇 Usa los botones:',\n      kbCantidad(sesion.ctx.producto.id, disp));\n    return fin('CANTIDAD');\n  }\n}\n\n/* ─── 10.12 Fallback: siempre el menú, nunca un bucle ─── */\nif (cbq) avisoCB('Ese botón ya venció, aquí tienes el menú');\nresponder(pantallaCategorias('👋 Hola <b>' + esc((usuario.nombre_completo || nombreTG).split(' ')[0]) +\n  '</b> — te dejo el menú.'), kbCategorias());\nreturn fin('CATEGORIAS');\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4096,
+        640
+      ],
+      "id": "2bc80bca-fdfb-47fe-a07b-f8832c6b141b",
+      "name": "Motor DeliveryBot"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "SESSIONS",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "telegram_id": "={{ $('Motor DeliveryBot').first().json.sesion.telegram_id }}",
+            "pantalla_actual": "={{ $('Motor DeliveryBot').first().json.sesion.pantalla_actual }}",
+            "carrito_temporal": "={{ $('Motor DeliveryBot').first().json.sesion.carrito_temporal }}",
+            "ultimo_cambio": "={{ $('Motor DeliveryBot').first().json.sesion.ultimo_cambio }}"
+          },
+          "matchingColumns": [
+            "telegram_id"
+          ],
+          "schema": [
+            {
+              "id": "telegram_id",
+              "displayName": "telegram_id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "pantalla_actual",
+              "displayName": "pantalla_actual",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "carrito_temporal",
+              "displayName": "carrito_temporal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ultimo_cambio",
+              "displayName": "ultimo_cambio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4336,
+        640
+      ],
+      "id": "03ec5bb6-e993-4077-9e7a-aad5ac02306c",
+      "name": "Guardar SESSION",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "USUARIOS",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "telegram_id": "={{ $('Motor DeliveryBot').first().json.usuario.telegram_id }}",
+            "nombre_completo": "={{ $('Motor DeliveryBot').first().json.usuario.nombre_completo }}",
+            "departamento": "={{ $('Motor DeliveryBot').first().json.usuario.departamento }}",
+            "puntos_lealtad": "={{ $('Motor DeliveryBot').first().json.usuario.puntos_lealtad }}"
+          },
+          "matchingColumns": [
+            "telegram_id"
+          ],
+          "schema": [
+            {
+              "id": "telegram_id",
+              "displayName": "telegram_id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nombre_completo",
+              "displayName": "nombre_completo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "departamento",
+              "displayName": "departamento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "puntos_lealtad",
+              "displayName": "puntos_lealtad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4560,
+        640
+      ],
+      "id": "d50b9cb3-a24a-4547-bd69-eff7963ea15a",
+      "name": "Guardar USUARIO",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c2ae0128-1540-45ef-a690-44cb79dcb3b8",
+                    "leftValue": "={{ $('Motor DeliveryBot').first().json.accion }}",
+                    "rightValue": "CREAR_PEDIDO",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "CREAR_PEDIDO"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c131fc16-2d14-4230-8922-d51dc27d21bc",
+                    "leftValue": "={{ $('Motor DeliveryBot').first().json.accion }}",
+                    "rightValue": "CAMBIAR_ESTADO",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "CAMBIAR_ESTADO"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "SOLO_RESPONDER"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        4784,
+        640
+      ],
+      "id": "edff42d3-5c3e-44bf-9bd2-dac83583908f",
+      "name": "Enrutador de Acciones"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "PEDIDOS",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id_pedido": "={{ $('Motor DeliveryBot').first().json.pedido.id_pedido }}",
+            "id_usuario": "={{ $('Motor DeliveryBot').first().json.pedido.id_usuario }}",
+            "detalles_pedido": "={{ $('Motor DeliveryBot').first().json.pedido.detalles_pedido }}",
+            "total_pago": "={{ $('Motor DeliveryBot').first().json.pedido.total_pago }}",
+            "estado": "={{ $('Motor DeliveryBot').first().json.pedido.estado }}",
+            "fecha": "={{ $('Motor DeliveryBot').first().json.pedido.fecha }}",
+            "hora": "={{ $('Motor DeliveryBot').first().json.pedido.hora }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id_pedido",
+              "displayName": "id_pedido",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "id_usuario",
+              "displayName": "id_usuario",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "detalles_pedido",
+              "displayName": "detalles_pedido",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "total_pago",
+              "displayName": "total_pago",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "hora",
+              "displayName": "hora",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        5040,
+        400
+      ],
+      "id": "f87b9b57-ba4d-48f3-858e-2b09fab1d357",
+      "name": "Registrar PEDIDO",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "/* DeliveryBot · Una fila por producto cuyo stock hay que descontar en la hoja MENU */\nconst m = $('Motor DeliveryBot').first().json;\nconst ups = Array.isArray(m.stock_updates) ? m.stock_updates : [];\nif (!ups.length) return [];\nreturn ups.map(u => ({ json: { id_producto: String(u.id_producto), stock: Number(u.stock) } }));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5264,
+        400
+      ],
+      "id": "0322ab7d-457e-45ca-9f07-f4e5cce3c6de",
+      "name": "Preparar Descuento de Stock"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "MENU",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id_producto": "={{ $json.id_producto }}",
+            "stock": "={{ $json.stock }}"
+          },
+          "matchingColumns": [
+            "id_producto"
+          ],
+          "schema": [
+            {
+              "id": "id_producto",
+              "displayName": "id_producto",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nombre",
+              "displayName": "nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "descripcion",
+              "displayName": "descripcion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "precio",
+              "displayName": "precio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "categoria",
+              "displayName": "categoria",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "stock",
+              "displayName": "stock",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "activo",
+              "displayName": "activo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        5472,
+        400
+      ],
+      "id": "206050ec-8b56-4665-b5d6-a2de5659fc79",
+      "name": "Descontar Stock",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "PEDIDOS",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id_pedido": "={{ $('Motor DeliveryBot').first().json.cambio_estado.id_pedido }}",
+            "estado": "={{ $('Motor DeliveryBot').first().json.cambio_estado.estado }}"
+          },
+          "matchingColumns": [
+            "id_pedido"
+          ],
+          "schema": [
+            {
+              "id": "id_pedido",
+              "displayName": "id_pedido",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "id_usuario",
+              "displayName": "id_usuario",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "detalles_pedido",
+              "displayName": "detalles_pedido",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "total_pago",
+              "displayName": "total_pago",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "hora",
+              "displayName": "hora",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        5040,
+        912
+      ],
+      "id": "ff2dd7b3-437f-4360-a036-5e10db7ec82d",
+      "name": "Actualizar Estado del Pedido",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "/* DeliveryBot · Expande la lista de envíos a un item por llamada a la API de Telegram */\nconst m = $('Motor DeliveryBot').first().json;\nconst envios = Array.isArray(m.envios) ? m.envios : [];\nif (!envios.length) return [];\nreturn envios.map((e, i) => ({\n  json: { orden: i + 1, method: e.method, payload: e.payload }\n}));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5744,
+        640
+      ],
+      "id": "b990eb30-36b9-417d-94e2-616996979ad8",
+      "name": "Preparar Envios"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.API_URL }}/{{ $json.method }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.payload) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5952,
+        640
+      ],
+      "id": "31377a53-becc-4f18-bb73-f20c6429c2c9",
+      "name": "Enviar a Telegram",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "content": "## 🤖 DeliveryBot v3 · Motor de Pedidos\nTerminal de pedidos de cafetería sobre **Telegram + n8n + Google Sheets**, con menú de **botones**.\n\n### ⚙️ Configura solo el nodo `Config`\n| Campo | Qué poner |\n|---|---|\n| `SHEET_ID` | ID de tu Google Sheet. **Un solo sitio**: todos los nodos lo leen de aquí |\n| `API_URL` | `https://api.telegram.org/bot<TOKEN>` |\n| `ADMIN_IDS` | Tu ID de Telegram (varios separados por coma) |\n| `CHAT_COCINA` | Grupo de cocina. Si lo dejas vacío usa el primer admin |\n\n### 🔐 Seguridad\n`API_URL` contiene el **token del bot**. No compartas este archivo tal cual.\nSi necesitas publicarlo, borra el token del nodo `Config` primero.",
+        "height": 400,
+        "width": 780,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2752,
+        160
+      ],
+      "id": "38b9e2fe-d79c-4d0a-9957-b68373bccc30",
+      "name": "Nota 1"
+    },
+    {
+      "parameters": {
+        "content": "### 🧠 Motor conversacional\nToda la lógica en un solo nodo:\nmáquina de estados · carrito · validador de stock · calculador de precios · gestor de estados.\n\nDevuelve `envios[]`, la lista de llamadas a la API de Telegram que ejecuta el nodo final.",
+        "height": 220,
+        "width": 340,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4032,
+        864
+      ],
+      "id": "d948e053-4ef7-44f9-9171-b1ca492a043f",
+      "name": "Nota 2"
+    },
+    {
+      "parameters": {
+        "content": "### 🧾 Nuevo pedido\nID único `PED-AAAAMMDD-NNN` → registra en PEDIDOS → descuenta stock en MENU → comanda a cocina con botones de estado.",
+        "height": 180,
+        "width": 660,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5024,
+        192
+      ],
+      "id": "c222e16b-8b40-4aa6-b353-85927e381bb0",
+      "name": "Nota 3"
+    },
+    {
+      "parameters": {
+        "content": "### 🔄 Cambio de estado\nLos botones de la comanda actualizan PEDIDOS y notifican al cliente al instante.",
+        "width": 440,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5024,
+        1088
+      ],
+      "id": "376dc8cc-e489-4cc4-8d89-88189a029040",
+      "name": "Nota 4"
+    },
+    {
+      "parameters": {
+        "content": "### 📤 Envío unificado\nUn único nodo HTTP Request atiende `sendMessage`, `editMessageText` y `answerCallbackQuery`.\nEso permite **botones dinámicos**, que el nodo nativo de Telegram no soporta.",
+        "height": 200,
+        "width": 460,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5712,
+        864
+      ],
+      "id": "21b5751a-40ff-4c9a-9df6-5930ef88a0e9",
+      "name": "Nota 5"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Leer MENU",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer MENU": {
+      "main": [
+        [
+          {
+            "node": "Leer USUARIOS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer USUARIOS": {
+      "main": [
+        [
+          {
+            "node": "Leer SESSIONS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer SESSIONS": {
+      "main": [
+        [
+          {
+            "node": "Leer PEDIDOS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer PEDIDOS": {
+      "main": [
+        [
+          {
+            "node": "Motor DeliveryBot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Motor DeliveryBot": {
+      "main": [
+        [
+          {
+            "node": "Guardar SESSION",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar SESSION": {
+      "main": [
+        [
+          {
+            "node": "Guardar USUARIO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar USUARIO": {
+      "main": [
+        [
+          {
+            "node": "Enrutador de Acciones",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrutador de Acciones": {
+      "main": [
+        [
+          {
+            "node": "Registrar PEDIDO",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Actualizar Estado del Pedido",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar Envios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar PEDIDO": {
+      "main": [
+        [
+          {
+            "node": "Preparar Descuento de Stock",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar Descuento de Stock": {
+      "main": [
+        [
+          {
+            "node": "Descontar Stock",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Descontar Stock": {
+      "main": [
+        [
+          {
+            "node": "Preparar Envios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actualizar Estado del Pedido": {
+      "main": [
+        [
+          {
+            "node": "Preparar Envios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar Envios": {
+      "main": [
+        [
+          {
+            "node": "Enviar a Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "nodeGroups": [],
+  "tags": []
+}

@@ -1,0 +1,476 @@
+{
+  "name": "PROYECTON8N · Reporte Diario de Ventas",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 20 * * *"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        320
+      ],
+      "id": "3573f06a-f323-422d-a55a-89d837b67b28",
+      "name": "Cada dia a las 8 PM"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0a93b92b-7b50-4f31-90f1-aefd8d807c4c",
+              "name": "SHEET_ID",
+              "value": "TU_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "be227636-8150-4aef-a2b1-02cc2c411947",
+              "name": "API_URL",
+              "value": "https://api.telegram.org/botTU_TOKEN_DE_TELEGRAM",
+              "type": "string"
+            },
+            {
+              "id": "b55642a9-3e54-4000-a2b2-4a30785ed824",
+              "name": "NOMBRE_NEGOCIO",
+              "value": "Cafeteria Institucional",
+              "type": "string"
+            },
+            {
+              "id": "460d0c1f-7990-440f-a289-d2c2d6a891eb",
+              "name": "ADMIN_IDS",
+              "value": "TU_TELEGRAM_ID",
+              "type": "string"
+            },
+            {
+              "id": "987f2997-8f38-4fd1-af42-53fbe2953301",
+              "name": "ZONA_HORARIA",
+              "value": "America/Bogota",
+              "type": "string"
+            },
+            {
+              "id": "7d64ee6d-312a-4677-8d9f-a2bdb12f3182",
+              "name": "LOCALE",
+              "value": "es-CO",
+              "type": "string"
+            },
+            {
+              "id": "6167fa95-5590-434e-8f5d-8795e652c68f",
+              "name": "SIMBOLO_MONEDA",
+              "value": "$",
+              "type": "string"
+            },
+            {
+              "id": "df95c66a-40d9-463f-b447-6e2820cad991",
+              "name": "DECIMALES",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "7c918105-a05a-4d56-8fa6-54034a7681fb",
+              "name": "FECHA_OBJETIVO",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        320
+      ],
+      "id": "520ccdb4-ad35-491c-b024-eef4b6b9ddf6",
+      "name": "Config Reporte"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config Reporte').first().json.SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "PEDIDOS",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        320
+      ],
+      "id": "6a1f48f7-1521-48ff-88b3-4220418307d5",
+      "name": "Leer PEDIDOS",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config Reporte').first().json.SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "USUARIOS",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        320
+      ],
+      "id": "9d9e8e2c-cff3-4805-bbf8-fb588acef637",
+      "name": "Leer USUARIOS",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config Reporte').first().json.SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "MENU",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        880,
+        320
+      ],
+      "id": "8b009a74-8b16-47cf-9946-eb99544597a0",
+      "name": "Leer MENU",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "/* ═══════════════════════════════════════════════════════════════════\n   DeliveryBot v2 · REPORTE DIARIO DE VENTAS\n   Devuelve las métricas + la lista de envíos a la API de Telegram.\n   ═══════════════════════════════════════════════════════════════════ */\nconst CFG    = $('Config Reporte').first().json;\nconst TZ     = CFG.ZONA_HORARIA   || 'America/Bogota';\nconst LOCALE = CFG.LOCALE         || 'es-CO';\nconst MONEDA = CFG.SIMBOLO_MONEDA || '$';\nconst DEC    = Number(CFG.DECIMALES || 0);\nconst NEG    = CFG.NOMBRE_NEGOCIO || 'Cafeteria Institucional';\nconst DEST   = String(CFG.ADMIN_IDS || '').split(',').map(s => s.trim()).filter(Boolean);\n\nconst esc = (s) => String(s == null ? '' : s)\n  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\n\nfunction num(v) {\n  if (typeof v === 'number') return isFinite(v) ? v : 0;\n  let s = String(v == null ? '' : v).replace(/[^\\d.,-]/g, '').trim();\n  if (!s) return 0;\n  const pu = (s.match(/\\./g) || []).length, co = (s.match(/,/g) || []).length;\n  if (pu && co) s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\\./g, '').replace(',', '.') : s.replace(/,/g, '');\n  else if (co) s = (co === 1 && /,\\d{1,2}$/.test(s)) ? s.replace(',', '.') : s.replace(/,/g, '');\n  else if (pu && (pu > 1 || /\\.\\d{3}$/.test(s))) s = s.replace(/\\./g, '');\n  const n = parseFloat(s); return isFinite(n) ? n : 0;\n}\nconst money = (v) => MONEDA + Number(v || 0).toLocaleString(LOCALE,\n  { minimumFractionDigits: DEC, maximumFractionDigits: DEC });\n\nconst p = {};\nnew Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' })\n  .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });\nconst FECHA = CFG.FECHA_OBJETIVO || (p.year + '-' + p.month + '-' + p.day);\n\nconst filas = (n) => { try { return $(n).all().map(i => i.json).filter(o => o && !o.error); } catch (e) { return []; } };\nconst PED = filas('Leer PEDIDOS').filter(o => o.id_pedido);\nconst USU = filas('Leer USUARIOS').filter(o => o.telegram_id);\nconst MEN = filas('Leer MENU').filter(o => o.id_producto);\n\nconst hoyTodos = PED.filter(x => String(x.fecha).trim() === FECHA);\nconst hoy      = hoyTodos.filter(x => String(x.estado).trim().toUpperCase() !== 'CANCELADO');\nconst cancel   = hoyTodos.length - hoy.length;\nconst total    = hoy.reduce((a, x) => a + num(x.total_pago), 0);\nconst ticket   = hoy.length ? total / hoy.length : 0;\n\nconst conteo = {}, ingreso = {}, horas = {}, porUsuario = {}, porEstado = {};\nhoy.forEach(x => {\n  let items = [];\n  try { const d = JSON.parse(x.detalles_pedido); items = Array.isArray(d.items) ? d.items : []; } catch (e) {}\n  items.forEach(i => {\n    conteo[i.nombre]  = (conteo[i.nombre]  || 0) + num(i.cantidad);\n    ingreso[i.nombre] = (ingreso[i.nombre] || 0) + num(i.subtotal);\n  });\n  const h = String(x.hora || '00').slice(0, 2);\n  horas[h] = (horas[h] || 0) + 1;\n  const u = String(x.id_usuario).trim();\n  porUsuario[u] = (porUsuario[u] || 0) + num(x.total_pago);\n});\nhoyTodos.forEach(x => { const e = String(x.estado).trim().toUpperCase(); porEstado[e] = (porEstado[e] || 0) + 1; });\n\nconst orden = (o) => Object.keys(o).map(k => [k, o[k]]).sort((a, b) => b[1] - a[1]);\nconst top = Object.keys(conteo).map(k => [k, conteo[k]])\n  .sort((a, b) => (b[1] - a[1]) || ((ingreso[b[0]] || 0) - (ingreso[a[0]] || 0))).slice(0, 5);\nconst topIng  = orden(ingreso).slice(0, 3);\nconst pico    = orden(horas)[0];\nconst topUser = orden(porUsuario).slice(0, 3);\nconst med = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];\nconst nombreDe = (id) => {\n  const u = USU.find(x => String(x.telegram_id).trim() === String(id).trim());\n  return (u && u.nombre_completo) || id;\n};\nconst agotados = MEN.filter(x => num(x.stock) <= 0);\nconst bajos = MEN.filter(x => num(x.stock) > 0 && num(x.stock) <= 5);\n\nconst L = [];\nL.push('📊 <b>REPORTE DIARIO DE VENTAS</b>');\nL.push('🏢 ' + esc(NEG));\nL.push('📅 ' + FECHA);\nL.push('━━━━━━━━━━━━━━━━━━━━', '');\nL.push('💰 <b>RESUMEN FINANCIERO</b>');\nL.push('   Total vendido: <b>' + money(total) + '</b>');\nL.push('   Pedidos válidos: <b>' + hoy.length + '</b>');\nL.push('   Ticket promedio: <b>' + money(ticket) + '</b>');\nL.push('   Cancelados: <b>' + cancel + '</b>', '');\nL.push('🏆 <b>PRODUCTOS MÁS VENDIDOS</b>');\nif (!top.length) L.push('   Sin ventas registradas.');\ntop.forEach((t, i) => L.push('   ' + med[i] + ' ' + esc(t[0]) + ' — <b>' + t[1] + '</b> u. · ' + money(ingreso[t[0]] || 0)));\nL.push('');\nL.push('⭐ <b>PRODUCTO ESTRELLA</b>');\nL.push('   ' + (top.length ? '<b>' + esc(top[0][0]) + '</b> con ' + top[0][1] + ' unidades' : '—'));\nL.push('');\nL.push('💵 <b>MAYOR INGRESO</b>');\nif (!topIng.length) L.push('   —');\ntopIng.forEach((t, i) => L.push('   ' + (i + 1) + '. ' + esc(t[0]) + ' — <b>' + money(t[1]) + '</b>'));\nL.push('');\nL.push('⏰ <b>HORA PICO</b>');\nL.push('   ' + (pico ? '<b>' + pico[0] + ':00 – ' + pico[0] + ':59</b> con ' + pico[1] + ' pedido(s)' : '—'));\nif (orden(horas).length) {\n  L.push('', '📈 <b>DISTRIBUCIÓN HORARIA</b>');\n  const maxH = orden(horas)[0][1];\n  Object.keys(horas).sort().forEach(h => {\n    L.push('   ' + h + 'h ' + '█'.repeat(Math.max(1, Math.round(horas[h] / maxH * 12))) + ' ' + horas[h]);\n  });\n}\nL.push('');\nL.push('👥 <b>TOP CLIENTES</b>');\nif (!topUser.length) L.push('   —');\ntopUser.forEach((t, i) => L.push('   ' + (i + 1) + '. ' + esc(nombreDe(t[0])) + ' — ' + money(t[1])));\nL.push('');\nL.push('📦 <b>INVENTARIO</b>');\nL.push('   Agotados: <b>' + agotados.length + '</b>' + (agotados.length ? ' (' + agotados.slice(0, 5).map(x => esc(x.nombre)).join(', ') + ')' : ''));\nL.push('   Stock bajo: <b>' + bajos.length + '</b>' + (bajos.length ? ' (' + bajos.slice(0, 5).map(x => esc(x.nombre) + ':' + num(x.stock)).join(', ') + ')' : ''));\nL.push('   Valor del inventario: <b>' + money(MEN.reduce((a, x) => a + num(x.precio) * num(x.stock), 0)) + '</b>');\nL.push('');\nL.push('📌 <b>ESTADOS DE HOY</b>');\nif (!Object.keys(porEstado).length) L.push('   —');\nObject.keys(porEstado).forEach(e => L.push('   • ' + esc(e) + ': ' + porEstado[e]));\nL.push('', '━━━━━━━━━━━━━━━━━━━━');\nL.push('<i>Generado automáticamente por DeliveryBot 🤖</i>');\n\nconst reporte = L.join('\\n');\nconst envios = DEST.map(chat => ({\n  method: 'sendMessage',\n  payload: { chat_id: chat, text: reporte.slice(0, 4000), parse_mode: 'HTML',\n             link_preview_options: { is_disabled: true } }\n}));\n\nreturn [{\n  json: {\n    fecha: FECHA,\n    total_vendido: total,\n    pedidos: hoy.length,\n    cancelados: cancel,\n    ticket_promedio: Math.round(ticket * 100) / 100,\n    producto_estrella: top.length ? top[0][0] : '',\n    unidades_estrella: top.length ? top[0][1] : 0,\n    hora_pico: pico ? pico[0] + ':00' : '',\n    pedidos_hora_pico: pico ? pico[1] : 0,\n    top_productos: top.map(t => ({ nombre: t[0], unidades: t[1], ingreso: ingreso[t[0]] || 0 })),\n    reporte: reporte,\n    envios: envios\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        320
+      ],
+      "id": "03d0a10d-2805-4c55-baa8-1feca6cbc49b",
+      "name": "Generar Reporte"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config Reporte').first().json.SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "REPORTES",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fecha": "={{ $json.fecha }}",
+            "total_vendido": "={{ $json.total_vendido }}",
+            "pedidos": "={{ $json.pedidos }}",
+            "cancelados": "={{ $json.cancelados }}",
+            "ticket_promedio": "={{ $json.ticket_promedio }}",
+            "producto_estrella": "={{ $json.producto_estrella }}",
+            "unidades_estrella": "={{ $json.unidades_estrella }}",
+            "hora_pico": "={{ $json.hora_pico }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "total_vendido",
+              "displayName": "total_vendido",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "pedidos",
+              "displayName": "pedidos",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "cancelados",
+              "displayName": "cancelados",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ticket_promedio",
+              "displayName": "ticket_promedio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "producto_estrella",
+              "displayName": "producto_estrella",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "unidades_estrella",
+              "displayName": "unidades_estrella",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "hora_pico",
+              "displayName": "hora_pico",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1360,
+        512
+      ],
+      "id": "8fcb74ff-6180-4d3e-9622-f159cb86933a",
+      "name": "Archivar Reporte",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "/* DeliveryBot · Expande los envíos del reporte */\nconst e = $('Generar Reporte').first().json.envios || [];\nif (!e.length) return [];\nreturn e.map(x => ({ json: { method: x.method, payload: x.payload } }));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1360,
+        192
+      ],
+      "id": "c2819732-87b5-4eda-9491-7efe94b372ba",
+      "name": "Preparar Envios"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config Reporte').first().json.API_URL }}/{{ $json.method }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.payload) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1584,
+        192
+      ],
+      "id": "107a7486-f1b0-41b4-a61d-3239dc246781",
+      "name": "Enviar Reporte",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "content": "## 📊 DeliveryBot v3 · Reporte Diario\nSe ejecuta solo todos los días a las **20:00**. Cambia la hora en el cron `0 20 * * *`.\n\nEnvía a **todos** los IDs de `ADMIN_IDS` y archiva el histórico en la pestaña `REPORTES`.\n\nMétricas: total vendido · producto estrella · hora pico · ticket promedio · top clientes · inventario.\n\nPara probarlo ahora mismo pulsa **Execute Workflow**.",
+        "height": 260,
+        "width": 720,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7982ce8c-4d8a-4ed8-9c19-929361e6ed5d",
+      "name": "Nota 1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Cada dia a las 8 PM": {
+      "main": [
+        [
+          {
+            "node": "Config Reporte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config Reporte": {
+      "main": [
+        [
+          {
+            "node": "Leer PEDIDOS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer PEDIDOS": {
+      "main": [
+        [
+          {
+            "node": "Leer USUARIOS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer USUARIOS": {
+      "main": [
+        [
+          {
+            "node": "Leer MENU",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer MENU": {
+      "main": [
+        [
+          {
+            "node": "Generar Reporte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generar Reporte": {
+      "main": [
+        [
+          {
+            "node": "Preparar Envios",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Archivar Reporte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar Envios": {
+      "main": [
+        [
+          {
+            "node": "Enviar Reporte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "nodeGroups": [],
+  "tags": []
+}
